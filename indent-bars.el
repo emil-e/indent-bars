@@ -801,8 +801,10 @@ STYLE) is non-nil."
 (defun indent-bars--calculate-face-spec (style depth)
   "Calculate the face spec for bar at DEPTH in STYLE.
 DEPTH starts at 1."
-  `((t . ( :inherit ,(ibs/stipple-face style)
-	   :foreground ,(indent-bars--get-color style depth)))))
+  (let ((color (indent-bars--get-color style depth)))
+    `((t . ( :inherit ,(ibs/stipple-face style)
+	     :foreground ,color
+	     :distant-foreground ,color)))))
 
 (defun indent-bars--create-faces (style num)
   "Create bar faces up to depth NUM for STYLE."
